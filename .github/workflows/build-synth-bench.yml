@@ -55,6 +55,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/out" && sha256sum -c --quiet SHA256SUMS && ls | wc -l && du -sh . && cat SHA256SUMS | sha256sum
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: synth-bench
           path: out/
       - name: Release
